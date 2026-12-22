@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Empire Platine</title>
+<meta name="claude:search" content="Jeu de gestion et de simulation : monter un label de rap, d'une chambre avec un micro jusqu'au disque de diamant. Sessions studio, concerts en rythme, clashs et négociations de contrats se jouent en direct, avec une instru générée pour chaque morceau. Les artistes ont leur caractère, leur mémoire et leurs histoires. Quatrième jeu de la série Empire, relié aux parties d'Empire Bancaire, Empire Fast-Food et Empire Clandestin.">
+<meta name="description" content="Monte ton label de rap, d'une chambre avec un micro jusqu'au disque de diamant.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a37f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Platine">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--b1:#2a37f0;--b2:#1822b8;--b3:#0d1270;--b4:#070a3d;
+--ink:#0b0f3a;--mut:#4c567a;--rec:#ff2a36;--rec2:#e0131f;--rec3:#8e0b14;--ok:#0b7d49;--bad:#c2141f;--led:#8feaff;--gold:#e2b13c;
+--vis:radial-gradient(circle at 50% 50%,#5a6680 0 1px,#fff 1.4px 2.500px,#8b97ab 3px 3.600px,transparent 4.200px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+html{background-color:#c6d0dc}html.app{background-color:#2a37f0}
+@media (display-mode:standalone){html{background-color:#2a37f0}}
+html.app.strip,html.strip{background-color:#c6d0dc}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--b2),var(--b3) 62%,var(--b4))}
+.scroller{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
+body{color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
+.boot{margin:auto;color:#fff;font-weight:600;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sbar" aria-hidden="true"></div>
+<script>
+/* Appli écran d'accueil iPhone : repère si iOS laisse une bande vide sous la page, pour caler la barre du bas */
+(function () {
+  var H = document.documentElement;
+  function envTop() { var d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;left:0;width:1px;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)'; document.body.appendChild(d); var h = d.getBoundingClientRect().height; d.remove(); return h; }
+  function fit() {
+    var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; H.classList.toggle('app', !!app); var strip = false;
+    if (app) { var full = innerHeight >= innerWidth ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height); strip = envTop() > 20 && full - innerHeight > 20; }
+    H.classList.toggle('strip', strip);
+  }
+  try { fit(); } catch (e) {}
+  addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  setTimeout(fit, 400); setTimeout(fit, 1500);
+})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=202612222256">
+<div id="metaux"></div>
+<div id="app"><div class="boot">On branche le micro…</div></div>
+<div id="juke" hidden></div>
+<div id="modal" hidden></div>
+<div id="game" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<script src="js/data.js?v=202612222256"></script>
+<script src="js/core.js?v=202612222256"></script>
+<script src="js/art.js?v=202612222256"></script>
+<script src="js/scene.js?v=202612222256"></script>
+<script src="js/music.js?v=202612222256"></script>
+<script src="js/people.js?v=202612222256"></script>
+<script src="js/sim.js?v=202612222256"></script>
+<script src="js/links.js?v=202612222256"></script>
+<script src="js/events.js?v=202612222256"></script>
+<script src="js/actions.js?v=202612222256"></script>
+<script src="js/studio.js?v=202612222256"></script>
+<script src="js/live.js?v=202612222256"></script>
+<script src="js/clash.js?v=202612222256"></script>
+<script src="js/nego.js?v=202612222256"></script>
+<script src="js/ui.js?v=202612222256"></script>
+<script src="js/main.js?v=202612222256"></script>
+</body>
+</html>
