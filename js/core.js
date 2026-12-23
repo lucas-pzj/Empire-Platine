@@ -105,10 +105,6 @@ function newGame(o) {
     S.pros = [mkProspect({lvl: 0}), mkProspect({lvl: 0}), mkProspect({lvl: 1})];
     logm('Un ordi qui chauffe, un casque scotché et quarante-deux prods que personne n’a entendues. ' + S.label + ' est né ' + aV(S.city) + '.');
   } else if (o.start === 'solo') { startSolo(o);
-  } else if (o.start === 'rap') {
-    S.age = 23; S.cash = 900; S.sk.tchatche = 34; S.cred = 16; S.hype = 9;
-    const p = mkSelf(o); S.art.push(p); S.self = p.id;
-    logm(p.b + ' n’attend plus qu’on l’appelle : ' + S.label + ' est né ' + aV(S.city) + ', et sa première star, c’est ' + me('{lui|elle}') + '.');
   } else if (o.start === 'manager') {
     S.age = 24; S.cash = 1300; S.sk.tchatche = 46; S.sk.reseau = 18;
     const p = mkFriend(); signArtist(p, {pct: 50, adv: 0, n: 99}, 1); S.flags.pote = p.id;
@@ -130,7 +126,7 @@ function ensure(o) {
   for (const k of SKEYS) if (o.trend[k] == null) o.trend[k] = 0.4;
   for (const k in RIV) if (!o.riv[k]) o.riv[k] = {rel: 50, pow: RIV[k].pow, beef: 0, seen: 0};
   if (o.fisc == null) o.fisc = 0; if (o.wk == null) o.wk = 4; if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur + o.label + o.start);
-  return o;
+  if (o.ach.tour && o.hq < 5) { o.ach.nevers = o.ach.tour; delete o.ach.tour; } indFix(o); return o;
 }
 
 // ---------- Sauvegardes (navigateur + compte) ----------
@@ -141,7 +137,7 @@ try { SLOT = Math.min(NSLOT, Math.max(1, +localStorage.getItem(SLOTKEY) || 1)); 
 function summary(o) {
   if (!o) return null;
   const q = o.car && o.self && o.art.find(p => p.id === o.self);
-  return {name: q ? q.b : o.label, who: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: q ? 'Carrière solo' : HQ[o.hq].n + ' · ' + plur(o.art.length, 'artiste'), savedAt: o.savedAt || 0, over: !!o.over};
+  return {name: q ? q.b : o.label, who: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: q ? (o.car.k === 'signe' ? 'Signé' + (o.g === 'f' ? 'e' : '') + ' chez ' + (RIV[o.car.lab] ? RIV[o.car.lab].n : 'un label') : 'En indé') : HQ[o.hq].n + ' · ' + plur(o.art.length, 'artiste'), savedAt: o.savedAt || 0, over: !!o.over};
 }
 function localRead(n) { try { const t = localStorage.getItem(SKEY(n)); return t ? ensure(JSON.parse(t)) : null; } catch (e) { return null; } }
 function readSlot(n) { const a = localRead(n), b = CLOUD.saves[n] || null; if (a && b) return (b.savedAt || 0) > (a.savedAt || 0) ? b : a; return a || b; }

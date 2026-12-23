@@ -5,7 +5,7 @@ const DF = 'font-family="Unbounded,Archivo,sans-serif" font-weight="900"';
 const AF = 'font-family="Archivo,sans-serif" font-weight="800"';
 
 // ---------- Icônes ----------
-const EMO = {mic: '🎤', disc: '💿', stage: '🎸', ear: '👂', mega: '📣', bolt: '⚔️', pen: '✍️', home: '🏠', users: '👥', chart: '📊', brief: '💼', user: '🙂', mail: '✉️', heart: '❤️', moon: '😴', bag: '🛍️', crown: '👑', lock: '🔒', warn: '⚠️', trophy: '🏆', jack: '🔌', shield: '🛡️', fader: '🎛️', phone: '📱', star: '⭐', flame: '🔥', cash: '💶', save: '💾', trash: '🗑️', gift: '🎁', note: '🎵', mask: '🎭', radio: '📻', skull: '💀', cal: '📅', eye: '👀', coffee: '☕', gear: '⚙️', bank: '🏦', burger: '🍔', chair: '🪑'};
+const EMO = {sac: '🎒', mic: '🎤', disc: '💿', stage: '🎸', ear: '👂', mega: '📣', bolt: '⚔️', pen: '✍️', home: '🏠', users: '👥', chart: '📊', brief: '💼', user: '🙂', mail: '✉️', heart: '❤️', moon: '😴', bag: '🛍️', crown: '👑', lock: '🔒', warn: '⚠️', trophy: '🏆', jack: '🔌', shield: '🛡️', fader: '🎛️', phone: '📱', star: '⭐', flame: '🔥', cash: '💶', save: '💾', trash: '🗑️', gift: '🎁', note: '🎵', mask: '🎭', radio: '📻', skull: '💀', cal: '📅', eye: '👀', coffee: '☕', gear: '⚙️', bank: '🏦', burger: '🍔', chair: '🪑'};
 const ICO = {   // les petits signes restent au trait
   play: '<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>', plus: '<path d="M12 4.500v15M4.500 12h15"/>', x: '<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>', check: '<path d="M4.500 12.500l5 5L19.500 7"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>'
 };
@@ -139,7 +139,7 @@ const LOOKS = [
   ['h', {sk: 3, fa: 0, hr: 'boucle', hc: 'brun', br: 'non', gl: 'soleil', top: 'tee', tc: '#f0f2f7', ch: 'maille'}], ['f', {sk: 2, fa: 2, hr: 'vagues', hc: 'noir', br: 'non', gl: 'non', top: 'doudoune', tc: '#d64f8f', ch: 'perles', er: 1}],
   ['h', {sk: 5, fa: 3, hr: 'dreads', hc: 'noir', br: 'non', gl: 'non', top: 'survet', tc: '#1f9a62', ch: 'fine', er: 1}], ['f', {sk: 4, fa: 1, hr: 'macarons', hc: 'noir', br: 'non', gl: 'non', top: 'fourrure', tc: '#b9d4ff', ch: 'fine', er: 2}]
 ];
-const meP = () => { const l = LOOKS[S ? S.look : 0] || LOOKS[0]; return {id: 'me', b: S ? S.name : 'Toi', g: l[0], age: S ? S.age : 24, mood: S ? S.happy : 70, fat: S ? S.stress * 0.9 : 0, lk: l[1]}; };
+const meP = () => { const l = LOOKS[S ? S.look : 0] || LOOKS[0]; return {id: 'me', b: S ? S.name : 'Toi', g: l[0], age: S ? S.age : 24, mood: S ? S.happy : 70, fat: S ? S.stress * 0.9 : 0, lk: S && S.car && S.fit ? Object.assign({}, l[1], S.fit) : l[1]}; };
 // un visage tiré au hasard, mais toujours le même pour la même graine
 function rndLook(seed, g, age) {
   const r = rng('lk' + seed), p1 = a => a[Math.floor(r() * a.length)], f = g === 'f', old = age > 52;
