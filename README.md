@@ -1,7 +1,7 @@
 # 💿 Empire Platine
 
 Jeu de gestion et de simulation de vie, au tour par tour (un tour = un mois). Quatrième de la série après Empire Bancaire, Empire Fast-Food et Empire Clandestin.
-Monte ton label de rap, d'une chambre avec un micro jusqu'au disque de diamant. Quatre départs (beatmaker de chambre, rappeur qui se lance, manager d'un pote, stagiaire en major), des artistes avec leur caractère et leur mémoire, et des moments à jouer en direct : session studio, concert, clash, négo de contrat.
+Monte ton label de rap, d'une chambre avec un micro jusqu'au disque de diamant. Cinq départs (rappeur inconnu, beatmaker de chambre, rappeur et patron, manager d'un pote, stagiaire en major), des artistes avec leur caractère et leur mémoire, et des moments à jouer en direct : session studio, concert, clash, négo de contrat.
 
 Chaque morceau a sa propre instru, fabriquée par le jeu. Aucun son enregistré, tout sort du navigateur.
 
