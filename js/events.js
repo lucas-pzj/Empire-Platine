@@ -82,7 +82,7 @@ function evModal(e) {
   const p = e.who ? e.who() : null; if (e.who && !p) return null; const x = e.x(p), c = e.c(p); return {id: e.id, who: p && p.id, cat: 'ev', title: e.t, text: x.startsWith('<div') ? x : '<p>' + x + '</p>', choices: c.filter(Boolean).map(([l, s, f, d]) => ({l, s, dis: d ? d() : false, f: () => ({res: f(p), who: p && p.id, title: e.t})}))};
 }
 function randomEvent() {
-  const L = EV.filter(e => e.w && since(e.id) > 11 && (!e.if || e.if())); let n = 0; while (L.length && n++ < 6) { let r = Math.random() * sum(L, e => e.w), i = 0; for (; i < L.length - 1; i++) { r -= L[i].w; if (r <= 0) break; } const e = L.splice(i, 1)[0]; let m = null; try { m = evModal(e); } catch (x) { console.error(e.id, x); } if (m) { S.seen[e.id] = S.t; return m; } } return null;
+  const L = EV.filter(e => e.w && evOk(e) && since(e.id) > 11 && (!e.if || e.if())); let n = 0; while (L.length && n++ < 6) { let r = Math.random() * sum(L, e => e.w), i = 0; for (; i < L.length - 1; i++) { r -= L[i].w; if (r <= 0) break; } const e = L.splice(i, 1)[0]; let m = null; try { m = evModal(e); } catch (x) { console.error(e.id, x); } if (m) { S.seen[e.id] = S.t; return m; } } return null;
 }
 
 // ---------- Les gros moments ----------
@@ -122,7 +122,7 @@ function brokeModal() { const h = S.hq; return {cat: 'bad', ic: 'warn', title: '
   Object.keys(S.staff).length ? {l: 'Se séparer de l’équipe', s: 'Plus aucun salaire à payer', f: () => { S.staff = {}; return {title: 'Les cartons', res: ok('Ils te serrent la main un par un. Ton ingé son te laisse son meilleur câble.', {cash: Math.max(0, -S.cash * 0.6), happy: -9, cred: -2})}; }} : null,
   {l: 'Vendre ton catalogue', s: 'Tes sons sortis ne te rapporteront plus rien', dis: relTracks().length ? false : 'Rien à vendre', f: () => { const a = Math.max(-S.cash + 500, catalog() * 30); for (const t of relTracks()) { t.str = t.str.map(() => 0); t.ret = 0; } return {title: 'Catalogue vendu', res: ok('Tu les réentendras. À la radio. Sans toucher un centime.', {cash: a, cred: -3})}; }},
   {l: 'Appeler ta mère', s: S.flags.mam ? 'Encore' : 'Elle a un livret', f: () => { const n = S.flags.mam = (S.flags.mam || 0) + 1; const a = Math.min(-S.cash + 300, n > 2 ? 1500 : 9000); return {title: 'Allô, maman', res: ok(n > 2 ? '« C’est la dernière fois. » Elle a dit pareil la dernière fois.' : 'Elle ne pose pas de question. Elle demande juste si tu manges.', {cash: Math.max(300, a), happy: -4})}; }}].filter(Boolean)}; }
-function burnModal() { S.stress = 46; S.wk = 1; return {cat: 'bad', ic: 'heart', title: 'Tu tombes', text: '<p>Tu étais en train de dire « ça va ». Tu te réveilles sur le canapé. Tout le label est autour de toi, en silence. Même le rat.</p><p>Le médecin a dit trois semaines. Tu as négocié. Il n’a pas ri.</p>', choices: [{l: 'Obéir', s: 'Il te reste une semaine ce mois-ci', f: () => ({title: 'Repos', res: ok('Tu dors. Le label tient debout sans toi. C’est vexant, et merveilleux.', {health: 14, happy: 6})})}]}; }
+function burnModal() { S.stress = 46; S.wk = 1; return {cat: 'bad', ic: 'heart', title: 'Tu tombes', text: `<p>Tu étais en train de dire « ça va ». Tu te réveilles sur le canapé. ${S.car ? 'Ta mère est assise à côté, en manteau.' : 'Tout le label est autour de toi, en silence. Même le rat.'}</p><p>Le médecin a dit trois semaines. Tu as négocié. Il n’a pas ri.</p>`, choices: [{l: 'Obéir', s: 'Il te reste une semaine ce mois-ci', f: () => ({title: 'Repos', res: ok(S.car ? 'Tu dors. Le rap tient debout sans toi. C’est vexant, et merveilleux.' : 'Tu dors. Le label tient debout sans toi. C’est vexant, et merveilleux.', {health: 14, happy: 6})})}]}; }
 
 // ---------- La Nuit des Platines : chaque année en février ----------
 function galaMake() {
@@ -132,14 +132,14 @@ function galaMake() {
     const t = best(x => x.tot), R = riv.slice(0, 40)[ri(0, 3)] || riv[0]; if (t.tot > 1.2e6) o.push({c: 'Single de l’année', me: t.t, sub: t.an, id: t.id, a: t.a, vs: [riv[0], riv[2]].filter(Boolean).map(x => '« ' + x.t + ' », ' + x.an), w: w1(t.tot * k * Math.pow(t.q / 70, 2), (R ? R.tot : 1e6) * 0.62)});
     const q = best(x => x.q + x.hk * 0.12), a = AP(q.a); if (q.q > 58) o.push({c: 'Plus belle plume', me: q.t, sub: q.an, id: q.id, a: q.a, vs: ['« Notaire de nuit », Lundi Noir', '« Fleur de sel », Béton Fleuri'], w: w1(Math.pow(q.q / 60, 7) * k * (0.6 + (a ? a.ta.plume : 50) / 120), 5.4)});
   }
-  const n = S.art.filter(p => S.t - p.t0 <= 14 && p.fans > 6000 && !p.gal).sort((a, b) => b.fans - a.fans)[0]; if (n) { n.gal = 1; o.push({c: 'Révélation', me: n.b, sub: S.label, a: n.id, vs: ['Petit Lino', 'Mistral 59'], w: w1(Math.pow(n.fans / 60000, 0.55) * k, 1.1)}); }
+  const n = S.art.filter(p => S.t - p.t0 <= 14 && p.fans > 6000 && !p.gal).sort((a, b) => b.fans - a.fans)[0]; if (n) { n.gal = 1; o.push({c: 'Révélation', me: n.b, sub: S.car ? n.b : S.label, a: n.id, vs: ['Petit Lino', 'Mistral 59'], w: w1(Math.pow(n.fans / 60000, 0.55) * k, 1.1)}); }
   const al = S.alb.filter(Y).sort((a, b) => b.q + b.tot / 4000 - a.q - a.tot / 4000)[0]; if (al) o.push({c: 'Album de l’année', me: al.t, sub: al.an, a: al.a, vs: ['« Climatisation », Gros Calme', '« Ultraviolet », Ultra Violette'], w: w1(al.tot * k * Math.pow(al.q / 66, 3), 52000)});
-  if (S.fame > 14) o.push({c: 'Label de l’année', me: S.label, sub: me('{Patron|Patronne}') + ' : ' + S.name + ' ' + S.sur, lab: 1, vs: ['Monopole Musique', 'Velours'], w: w1(Math.pow(S.fame / 46, 2.4) * k, 1)});
+  if (S.fame > 14 && !S.car) o.push({c: 'Label de l’année', me: S.label, sub: me('{Patron|Patronne}') + ' : ' + S.name + ' ' + S.sur, lab: 1, vs: ['Monopole Musique', 'Velours'], w: w1(Math.pow(S.fame / 46, 2.4) * k, 1)});
   S.flags.jury = 0; return o.slice(0, 4);
 }
 function galaInvite() {
   return {cat: 'gala', ic: 'trophy', title: 'La Nuit des Platines', text: '<p>Un carton argenté glissé sous la porte. Tapis bleu, discours trop longs, petits fours trop petits. Toute la profession sera là, à faire semblant d’être contente pour les autres.</p>', choices: [
-    {l: 'Y aller avec tout le label', s: 'Location de costumes : ' + fmt(120 * (S.art.length + 1)), f: () => { pay(120 * (S.art.length + 1)); for (const p of S.art) touch(p, {mood: 5, rel: 2}); galaRun(); return null; }},
+    {l: S.car ? 'Y aller, en costume loué' : 'Y aller avec tout le label', s: 'Location de costumes : ' + fmt(120 * (S.art.length + 1)), f: () => { pay(120 * (S.art.length + 1)); for (const p of S.art) touch(p, {mood: 5, rel: 2}); galaRun(); return null; }},
     {l: 'Inviter un juré à dîner avant', s: fmt(inf2(1600)) + '. Ça ne se fait pas. Ça se fait', dis: poor(inf2(1600)), f: () => { pay(inf2(1600)); S.flags.jury = 1; stat('cheat'); S.cred = clamp(S.cred - 3); galaRun(); return null; }},
     {l: 'Bouder la cérémonie', s: 'Et la regarder en jogging', f: () => ({title: 'En jogging', res: ok('« Les prix, c’est pour les autres. » Tu cries quand même devant la télé.', {cred: 3, happy: 3})})}]};
 }
@@ -168,11 +168,12 @@ function pushMonth(R) {
   for (const p of A1) if (p.con.left <= 0) { pushModal(endConModal(p)); break; }
   let n = 0; const P = A1.filter(p => p.con.left > 0 && p.fans > 9000 && S.t - p.t0 > 3 && since('po' + p.id) > 6 && p.tr !== 'robot').filter(p => chance(clamp(0.012 + p.fans / 2.4e7 + (54 - byRel(p)) / 420 - staffLv('jur') * 0.008, 0.004, 0.3)))[0]; if (P) { S.seen['po' + P.id] = S.t; pushModal(poachModal(P)); n++; }
   for (const p of A1) if (!n && p !== P && byRel(p) < 9 && p.con.left > 0 && chance(0.3)) { leave(p, 'claque'); pushModal({who: p.id, cat: 'bad', title: 'La porte claque', text: `<p><b>${esc(p.b)}</b> ${p.duo ? 'sont partis' : p.g === 'f' ? 'est partie' : 'est parti'} sans prévenir. Sur la console, un mot : « ${esc((p.mem.filter(m => m.v < 0)[0] || {x: 'Trop, c’est trop'}).x)}. »</p>`, choices: [{l: 'Encaisser', f: () => ({title: 'Silence', res: ok('La chaise est encore tiède.', {happy: -9, cred: -2})})}]}); n++; break; }
+  n += selfPush();
   if (S.fisc > 34 && since('fisc') > 8 && chance((S.fisc - 26) / 170)) { pushModal(fiscModal()); n++; }
   const lk = linkEvent(); if (lk) { pushModal(lk); n++; }
   if (S.m === 1 && S.t > 1 && S.fame > 7) { pushModal(galaInvite()); n++; }
   if (!n && S.hq >= 2 && S.fame > 30 && since('rachat') > 15 && chance(0.12)) { pushModal(rachatModal()); n++; }
-  const bf = RIVK.filter(k => S.riv[k].beef > 0 && since('bf' + k) > 5)[0]; if (!n && bf && S.art.some(p => p.off <= 0 && p.k !== 'lisa') && chance(0.4)) { S.seen['bf' + bf] = S.t; pushModal(beefModal(bf)); n++; }
+  const bf = RIVK.filter(k => S.riv[k].beef > 0 && !(isSig() && S.car.lab === k) && since('bf' + k) > 5)[0]; if (!n && bf && S.art.some(p => p.off <= 0 && p.k !== 'lisa') && chance(0.4)) { S.seen['bf' + bf] = S.t; pushModal(beefModal(bf)); n++; }
   const late = S.art.filter(p => storyDue(p) && S.t - p.story.at >= 2)[0]; if (!n && late) { pushModal(storyModal(late)); n++; }
   if (n < 2 && chance(n ? 0.34 : 0.88)) { const e = randomEvent(); if (e) pushModal(e); }
 }

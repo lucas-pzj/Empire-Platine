@@ -135,8 +135,8 @@ function jobScene() {
     fig(meP(), 172, 254, 0.5, {pose: 'stand', tap: 'me'}) + tapG('cafes', `<g transform="translate(206 208)">${R4(-24, 0, 52, 5, 'url(#gch)', 2)}${[-18, -6, 6, 18].map(x => `${R4(x - 4, -11, 9, 11, '#fff', 1.500)}<path class="steam" d="M${x} -13q3-4 0-8" stroke="#fff" stroke-width="1.500" fill="none"/>`).join('')}</g>`, 'Les cafés') + plantS(112, 232, 1);
 }
 function hqScene() {
-  const j = S.job, s = j ? jobScene() : HQS[S.hq]();
-  return `<svg viewBox="0 0 400 270" class="scn" role="img" aria-label="${esc(j ? 'Monopole Musique' : HQ[S.hq].n)}">${s}</svg>`;
+  const j = S.job, s = j ? jobScene() : HQS[isSig() ? 2 : S.hq]();
+  return `<svg viewBox="0 0 400 270" class="scn" role="img" aria-label="${esc(j ? 'Monopole Musique' : isSig() ? 'Le studio de ' + S.label : HQ[S.hq].n)}">${s}</svg>`;
 }
 // ce que répondent les objets quand on les touche
 const SAY = {

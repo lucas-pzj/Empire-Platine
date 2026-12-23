@@ -11,10 +11,10 @@ const talent = (p, st) => { const w = STY[st].w; let v = 0; for (const k in w) v
 const staffLv = k => S.staff[k] ? S.staff[k].lv : 0;
 // ce que donne une session : r = {st, th, chem, takes, mix, prod, feat}
 function sessionQ(p, r) {
-  const ing = staffLv('ing'), mixS = clamp(r.mix * (0.62 + HQ[S.hq].mix / 62) + ing * 3.2), beat = clamp(28 + 0.36 * (r.prod || S.sk.prod) + 0.4 * r.chem), fe = r.feat && AP(r.feat);
-  let q = 0.5 * talent(p, r.st) + 0.17 * beat + 0.15 * r.takes + 0.18 * mixS + (p.tr === 'robot' ? 1 : (p.mood - 58) / 11) - Math.max(0, p.fat - 55) / 7 + (p.tr === 'perfect' ? 4 : 0) + (p.boost ? p.boost.q : 0);
+  const ing = staffLv('ing'), mixS = clamp(r.mix * (0.62 + (HQ[S.hq].mix + (isSig() ? myPow() / 5.5 : 0)) / 62) + (ing + (isSig() ? 1 + myPow() / 45 : 0)) * 3.2), beat = clamp(28 + 0.36 * (r.prod || S.sk.prod) + 0.4 * r.chem), fe = r.feat && AP(r.feat);
+  let q = 0.5 * talent(p, r.st) + 0.17 * beat + 0.15 * r.takes + 0.18 * mixS + (p.tr === 'robot' ? 1 : (p.mood - 58) / 11) - Math.max(0, p.fat - 55) / 7 + (p.tr === 'perfect' ? 4 : 0) + (p.boost ? p.boost.q : 0) + (r.txt ? r.txt.q : 0);
   if (p.love && ['coeur', 'galere', 'rage'].includes(r.th)) q -= 9; if (p.love && r.th === 'fete') q += 5; if (p.sad && r.th === 'coeur') q += 8; if (THM[r.th].st.includes(r.st)) q += 2; if (fe) q += (talent(fe, r.st) - 55) / 12 + 1.5;
-  let hk = 24 + 0.32 * p.ta.melo + 0.12 * p.ta.flow + 0.26 * r.chem + 0.08 * r.takes + rnd(-11, 15) + (r.th === S.tth ? 9 : 0) + (r.th === 'absurde' ? rnd(-9, 14) : 0) + (fe ? 4 : 0) + (p.k === 'pepite' ? 12 : 0) + S.sk.oreille * 0.06;
+  let hk = 24 + 0.32 * p.ta.melo + 0.12 * p.ta.flow + 0.26 * r.chem + 0.08 * r.takes + rnd(-11, 15) + (r.th === S.tth ? 9 : 0) + (r.th === 'absurde' ? rnd(-9, 14) : 0) + (fe ? 4 : 0) + (p.k === 'pepite' ? 12 : 0) + S.sk.oreille * 0.06 + (r.txt ? r.txt.h : 0);
   return {q: Math.round(clamp(q + rnd(-3, 3), 12, 99)), hk: Math.round(clamp(hk, 8, 99))};
 }
 // la croissance : on double vite quand on est petit, on grappille quand le pays entier te connaît
@@ -26,15 +26,15 @@ const drawer = () => S.tr.filter(t => t.rel == null);
 const topTot = () => S.tr.reduce((m, t) => Math.max(m, t.tot), 0);
 
 // ---------- Mettre un son dehors ----------
-function relCost(t, c, pr) { const n = S.tr.filter(x => x.rel === S.t).length; return CLIPS[c].p + PROMOS[pr].p + (n > 1 ? 0 : 0); }
+function relCost(t, c, pr) { const n = S.tr.filter(x => x.rel === S.t).length; return Math.max(0, CLIPS[c].p + PROMOS[pr].p - (AP(t.a) && AP(t.a).self ? budLeft() : 0)); }
 function release(t, c, pr) {
-  const p = AP(t.a), cost = relCost(t, c, pr); if (S.cash < cost) return false; if (cost) spend(cost, 'pro'); t.rel = S.t; t.clip = c; t.promo = pr; t.str = []; if (p && p.con && !p.self) p.con.left = Math.max(0, p.con.left - 1); if (p) p.last = S.t;
+  const p = AP(t.a), cost = relCost(t, c, pr); if (S.cash < cost) return false; if (cost) spend(cost, 'pro'); if (p && p.self && isSig()) S.used.bud = (S.used.bud || 0) + Math.min(budLeft(), CLIPS[c].p + PROMOS[pr].p); carRel(t, p); t.rel = S.t; t.clip = c; t.promo = pr; t.str = []; if (p && p.con && !p.self) p.con.left = Math.max(0, p.con.left - 1); if (p) p.last = S.t;
   stat('rel'); ach('son1'); S.hype = clamp(S.hype + 1 + c + pr); logm('« ' + t.t + ' » de ' + t.an + ' est dans la nature.');
   if (p && c >= 2) { touch(p, {mood: 6}); if (p.prom && p.prom.k === 'clip') { p.prom = null; touch(p, {rel: 12, mood: 10}, 'Le clip promis, tu l’as fait', 13); note(p.b + (p.duo ? ' ont' : ' a') + ' eu le clip promis.'); } } return true;
 }
 // les écoutes du mois pour un de tes sons
 function myStreams(t) {
-  const p = AP(t.a) || {fans: 500, hy: 0}, fe = t.feat && AP(t.feat), i = S.t - t.rel, q = t.q, tr = S.trend[t.st] || 0.4, base = p.fans + (fe ? fe.fans * 0.45 : 0);
+  const p = AP(t.a) || {fans: 500, hy: 0}, fe = t.feat && AP(t.feat), i = S.t - t.rel, q = t.q, tr = S.trend[t.st] || 0.4, base = p.fans + (fe ? (S.art.includes(fe) ? fe.fans * 0.45 : Math.min(fe.fans * 0.45, p.fans * 0.9 + 2500)) : 0);
   if (i === 0) {
     const kp = CLIPS[t.clip].k * PROMOS[t.promo].k * (1 + staffLv('rp') * 0.035), nm = S.tr.filter(x => x.rel === S.t && x.a === t.a).length, luck = Math.exp(gauss() * 0.26);
     const core = base * 2.9 * Math.pow(q / 62, 1.5) * (0.72 + tr * 0.55) * (0.8 + (p.hy + S.hype * 0.5) / 260) * Math.pow(0.78, nm - 1);
@@ -85,7 +85,7 @@ function nextMonth() {
   if (S.job) return jobMonth(R);
   // les écoutes
   for (const t of relTracks()) {
-    const s = myStreams(t); t.str.push(s); if (t.str.length > 30) t.str.shift(); t.tot += s; R.str += s; const p = AP(t.a), g = s * EURS * 0.86, part = artistPart(p, g * (t.feat ? 0.86 : 1)); t.rev += g; R.rev += g; earn(g - part, 'str'); if (p) p.won = (p.won || 0) + part;
+    const s = myStreams(t); t.str.push(s); if (t.str.length > 30) t.str.shift(); t.tot += s; R.str += s; const p = AP(t.a), g = s * EURS * 0.86, part = artistPart(p, g * (t.feat ? 0.86 : 1)); const kp = labKeep(t, g), rc = kp ? recoup(t, g - kp) : 0; t.rev += g; R.rev += g; earn(g - part - kp - rc, 'str'); if (p) p.won = (p.won || 0) + part;
     if (p) {
       const i = S.t - t.rel, w = [1, 0.5, 0.26, 0.12][i] || 0, tr = S.trend[t.st] || 0.4, nm = S.tr.filter(x => x.rel === t.rel && x.a === t.a).length; let up = p.fans * GROW * Math.pow(t.q / 62, 2.2) * (0.75 + tr * 0.5) * (0.8 + S.hype / 260) * w * Math.pow(0.6, nm - 1) * sat(p.fans);
       if (i === 0 || t.late) { up += Math.min(t.ds || 0, 4e6) * 0.052 * satH(p.fans); if (t.late) up += Math.min(s, 2e7) * 0.014 * satH(p.fans); } p.fans = Math.round(Math.min(FMAX, p.fans + up)); if (i === 0) { p.hy = clamp(p.hy + 6 + (t.vir ? 30 : 0) + (t.q - 50) / 5); fameUp(clamp(Math.log10(1 + s) - 4.2, 0, 4) * 0.55); }
@@ -103,7 +103,7 @@ function nextMonth() {
   // charges
   const L1 = 140 + S.hq * 90; spend(L1, 'vie'); if (rent()) spend(rent(), 'loyer'); if (staffPay()) spend(staffPay(), 'equipe'); if (fixes()) spend(fixes(), 'equipe');
   if (S.debt) { const d = S.debt, it = d.a * d.r / 12, pp = Math.min(d.a + it, d.pay); spend(pp, 'pret'); d.a = Math.max(0, d.a + it - pp); if (d.a < 1) { S.debt = null; note('Prêt remboursé jusqu’au dernier centime.'); } }
-  peopleMonth(R); trendMonth(R);
+  selfMonth(R); peopleMonth(R); trendMonth(R);
   // toi
   S.hype = clamp(S.hype * (0.84 + staffLv('cm') * 0.018)); S.fame = clamp(S.fame * 0.99); S.cred = clamp(S.cred + (22 - S.cred) * 0.006); S.stress = clamp(S.stress + (S.hq * 1.2 + S.art.length * 0.9 + (S.cash < 0 ? 9 : 0) - 9)); S.happy = clamp(S.happy + (58 - S.happy) * 0.08 - Math.max(0, S.stress - 70) * 0.12); S.health = clamp(S.health + (S.stress > 75 ? -3 : 1.2)); S.fisc = clamp(S.fisc - 1.6 - staffLv('jur') * 0.4);
   S.sk.reseau = clamp(S.sk.reseau + 0.25 + S.hq * 0.1);
@@ -121,7 +121,7 @@ function archive() {
   const out = new Set(A.filter(t => !keep.has(t.id) && !t.pos).sort((a, b) => a.rel - b.rel).slice(0, S.tr.length - 150).map(t => t.id)); S.tr = S.tr.filter(t => { if (!out.has(t.id)) return true; stat('oldN'); stat('oldS', t.tot); return false; });
 }
 function tick() { archive(); S.t++; S.m++; if (S.m > 11) { S.m = 0; S.y++; } if (S.t % 12 === 0) { S.age++; for (const p of S.art.concat(S.rar)) if (p.tr !== 'robot') p.age++; } S.used = {}; S.wk = S.job ? 2 : 4; S.cashStart = S.cash; S.pros = S.pros.filter(p => !p.exp || p.exp > S.t); checkGoal(); }
-function checkGoal() { for (let i = 0; i < 3; i++) { const g = GOALS[S.goal]; if (!g) return; const [v, m] = g.v(); if (v < m) return; const r = Object.assign({}, g.r); S.goal++; note('Objectif atteint : ' + g.t + fx(r)); sfx('ok'); logm('Objectif atteint : ' + g.t + '.'); } }
+function checkGoal() { for (let i = 0; i < 3; i++) { const g = goalsL()[goalI()]; if (!g) return; const [v, m] = g.v(); if (v < m) return; const r = Object.assign({}, g.r); if (S.car) S.car.goal = goalI() + 1; else S.goal++; note('Objectif atteint : ' + g.t + fx(r)); sfx('ok'); logm('Objectif atteint : ' + g.t + '.'); } }
 
 // ---------- La tendance : ce que le pays a envie d'entendre ----------
 function trendMonth(R) {
@@ -156,13 +156,13 @@ function peopleMonth(R) {
 // ---------- Les albums ----------
 function mkAlbum(p, ids, name) {
   const T = ids.map(trackById).filter(Boolean), q = avg(T.map(t => t.q)), top = Math.max(...T.map(t => t.q)), var1 = new Set(T.map(t => t.st)).size, coh = var1 <= 2 ? 6 : var1 === 3 ? 2 : -4, Q1 = clamp(q * 0.7 + top * 0.3 + coh);
-  const a = {id: uid(), t: name, a: p.id, an: p.b, tr: ids, q: Math.round(Q1), rel: S.t, v: [], tot: 0, cert: 0, st: T[0].st}; for (const t of T) { t.alb = a.id; if (t.rel == null) { t.rel = S.t; t.clip = 0; t.promo = 0; t.onAlb = 1; if (p.con && !p.self) p.con.left = Math.max(0, p.con.left - 1); } }
+  const a = {id: uid(), t: name, a: p.id, an: p.b, tr: ids, q: Math.round(Q1), rel: S.t, v: [], tot: 0, cert: 0, st: T[0].st}; if (p.self && isSig()) a.co = {l: S.car.lab, p: S.car.pct}; for (const t of T) { t.alb = a.id; if (t.rel == null) { t.rel = S.t; t.clip = 0; t.promo = 0; t.onAlb = 1; carRel(t, p); if (p.con && !p.self) p.con.left = Math.max(0, p.con.left - 1); } }
   S.alb.unshift(a); p.last = S.t; stat('alb'); ach('alb'); S.hype = clamp(S.hype + 7); logm('« ' + name + ' », l’album ' + de(p.b) + ', est sorti.'); return a;
 }
 function albumMonth(R) {
   for (const a of S.alb) {
     const p = AP(a.a) || {fans: 400, hy: 0}, i = S.t - a.rel; if (i > 26) continue; const s = i === 0 ? p.fans * 0.0125 * Math.pow(a.q / 62, 1.9) * (0.8 + p.hy / 130) * Math.exp(gauss() * 0.2) + 20 : (a.v[a.v.length - 1] || 0) * (0.52 + a.q / 300);
-    a.v.push(Math.round(s)); a.tot += Math.round(s); const g = s * 4.4; earn(g - artistPart(AP(a.a), g), 'alb'); if (i === 0 && AP(a.a)) { const u = p.fans * 0.09 * Math.pow(a.q / 62, 2); p.fans = Math.round(Math.min(FMAX, p.fans + u * satH(p.fans))); R.alb = a; S.cred = clamp(S.cred + (a.q - 55) / 6); }
+    a.v.push(Math.round(s)); a.tot += Math.round(s); const g = s * 4.4; earn(g - artistPart(AP(a.a), g) - labKeep(a, g), 'alb'); if (i === 0 && AP(a.a)) { const u = p.fans * 0.09 * Math.pow(a.q / 62, 2); p.fans = Math.round(Math.min(FMAX, p.fans + u * satH(p.fans))); R.alb = a; S.cred = clamp(S.cred + (a.q - 55) / 6); }
     let c = 0; ACERT.forEach((x, k) => { if (a.tot >= x.s) c = k; }); if (c > a.cert) { for (let k = a.cert + 1; k <= c; k++) { R.cert.push({alb: a, c: k}); if (k === 1) { stat('albor'); ach('albor'); } } a.cert = c; }
   }
 }
@@ -174,8 +174,8 @@ function gigCalc(p, v) {
 }
 const autoGig = p => clamp(18 + p.ta.scene * 0.52 + (p.mood - 50) * 0.18 - Math.max(0, p.fat - 50) * 0.3 + staffLv('tour') * 3 + rnd(-9, 9));
 function gigDone(p, v, sc) {
-  const V = VEN[v], C = gigCalc(p, v), att = Math.min(V.cap, Math.max(6, Math.round(C.dem * rnd(0.86, 1.14)))), full = att >= V.cap * 0.96, rev = att * V.p + att * 2.1 * (0.4 + sc / 100), cost = C.cost, net = rev - cost, cut = p.self ? 0 : Math.max(0, net) * 0.45;
-  earn(rev, 'gig'); spend(cost, 'gig'); if (cut) spend(cut, 'gig'); p.won = (p.won || 0) + cut; S.wk -= V.w; S.used['gig' + p.id] = 1;
+  const V = VEN[v], C = gigCalc(p, v), att = Math.min(V.cap, Math.max(6, Math.round(C.dem * rnd(0.86, 1.14)))), full = att >= V.cap * 0.96, rev = att * V.p + att * 2.1 * (0.4 + sc / 100), cost = C.cost, net = rev - cost, cut = p.self ? (isSig() ? Math.max(0, net) * 0.35 : 0) : Math.max(0, net) * 0.45;
+  earn(rev, 'gig'); spend(cost, 'gig'); if (cut) spend(cut, 'gig'); if (!p.self) p.won = (p.won || 0) + cut; S.wk -= V.w; S.used['gig' + p.id] = 1;
   const f = Math.round(att * (0.12 + sc / 190) * (v < 2 ? 1.5 : 1)); let x = touch(p, {mood: (sc - 48) / 4 + (p.tr === 'fetard' ? 6 : 0), fat: 15 + V.w * 5, hy: (sc - 30) / 6 + v * 2, rel: sc > 60 ? 3 : 0, fans: sc >= 35 ? f : -Math.round(p.fans * 0.02)});
   const hy = clamp((sc - 42) / 9 * (0.6 + v * 0.5), -6, 16), T = fx({hype: hy, cred: sc >= 80 ? 1 + v * 0.8 : sc < 30 ? -3 : 0, fame: full ? 0.4 + v * 0.6 : v * 0.2});
   stat('gig'); stat('g_' + V.k); if (V.k === 'olympia') ach('olympia'); if (V.k === 'stade') ach('stade'); if (v >= 2 && full) stat('full800'); if (sc < 28) ach('flop'); if (sc >= 95) ach('parfait');

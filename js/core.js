@@ -104,6 +104,7 @@ function newGame(o) {
     S.age = 20; S.cash = 420; S.sk.prod = 46; S.sk.oreille = 34; S.cred = 10;
     S.pros = [mkProspect({lvl: 0}), mkProspect({lvl: 0}), mkProspect({lvl: 1})];
     logm('Un ordi qui chauffe, un casque scotché et quarante-deux prods que personne n’a entendues. ' + S.label + ' est né ' + aV(S.city) + '.');
+  } else if (o.start === 'solo') { startSolo(o);
   } else if (o.start === 'rap') {
     S.age = 23; S.cash = 900; S.sk.tchatche = 34; S.cred = 16; S.hype = 9;
     const p = mkSelf(o); S.art.push(p); S.self = p.id;
@@ -139,7 +140,8 @@ const CLOUD = {db: null, id: null, state: 'off', timer: null, tslot: 0, saves: {
 try { SLOT = Math.min(NSLOT, Math.max(1, +localStorage.getItem(SLOTKEY) || 1)); } catch (e) {}
 function summary(o) {
   if (!o) return null;
-  return {name: o.label, who: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: HQ[o.hq].n + ' · ' + plur(o.art.length, 'artiste'), savedAt: o.savedAt || 0, over: !!o.over};
+  const q = o.car && o.self && o.art.find(p => p.id === o.self);
+  return {name: q ? q.b : o.label, who: o.name + ' ' + o.sur, age: o.age, date: cap1(MOIS[o.m]) + ' ' + o.y, cash: o.cash, st: q ? 'Carrière solo' : HQ[o.hq].n + ' · ' + plur(o.art.length, 'artiste'), savedAt: o.savedAt || 0, over: !!o.over};
 }
 function localRead(n) { try { const t = localStorage.getItem(SKEY(n)); return t ? ensure(JSON.parse(t)) : null; } catch (e) { return null; } }
 function readSlot(n) { const a = localRead(n), b = CLOUD.saves[n] || null; if (a && b) return (b.savedAt || 0) > (a.savedAt || 0) ? b : a; return a || b; }
