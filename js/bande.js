@@ -26,7 +26,7 @@ EV.push(
   {id: 'c_zoo2', me: 1, pal: 'zoom', w: 5, t: 'Version courte : quatre heures', x: () => me('Zoom veut tourner un documentaire sur toi. Il a déjà le titre : « {L’Homme|La Femme} et le Kebab ». La version courte dure quatre heures.'), c: p => [
     ['Dire oui', 'Aux quatre heures', () => ok('Il passe dans un cinéma. Un. À 10 h du matin. Les neuf spectateurs ne parlent plus que de toi.', {cred: 6}) + touch(ME(), {fans: 140 + FA() * 0.02}) + RE(p, 11, 'Tu as dit oui aux quatre heures', 10)], ['Couper à deux minutes', 'Tes fans ont une vie', () => ok('Il a gardé les deux minutes où tu manges. Il avait raison : c’est toi, exactement.', {hype: 8}) + RE(p, -5)], ['Discuter le titre', 'Longuement', () => ok('Vous débattez jusqu’à 3 h. Le documentaire n’existe toujours pas. Le débat, lui, était filmé.', {hype: 3, happy: 4}) + RE(p, 5)]]},
   // ---------- Nour Plan-Fixe ----------
-  {id: 'c_nou1', me: 1, pal: 'nour', w: 6, t: 'De dos, de loin', x: () => 'Nour a tourné ton clip en un seul plan. De dos. De très loin. On voit surtout un abribus.', c: p => [
+  {id: 'c_nou1', me: 1, pal: 'nour', w: 6, if: () => !!newest(), t: 'De dos, de loin', x: () => 'Nour a tourné ton clip en un seul plan. De dos. De très loin. On voit surtout un abribus.', c: p => [
     ['Le sortir tel quel', 'L’abribus est bon', () => { const t = newest(); if (chance(0.55)) { if (t) boostT(t, 1.3, 5000); return ok('RapMatin : « L’abribus porte le film. » Un musée demande les droits. De l’abribus.', {cred: 9, hype: 4}) + RE(p, 8); } return ok('Quatorze personnes demandent quand le clip commence.', {hype: 1, cred: 2}) + RE(p, 5); }], ['Demander un plan de face', '« Juste un »', () => ok('Elle te filme de face. D’encore plus loin. On dirait un point. Un très bon point.', {cred: 3, happy: 3}) + RE(p, 1)]]},
   {id: 'c_nou2', me: 1, pal: 'nour', w: 5, t: 'Onze heures', x: () => 'Nour a oublié la caméra allumée dans ta chambre. Onze heures d’images. Tu écris, tu doutes, tu manges, tu doutes en mangeant.', c: p => [
     ['Tout publier', 'Les onze heures', () => ok('Des gens l’ont regardé en entier. Ils t’envoient des recettes et des mots gentils.', {stress: 4, cred: 3}) + touch(ME(), {fans: 160 + FA() * 0.03}) + RE(p, 7)], ['Garder les trois meilleures minutes', 'Celles avec la fourchette', () => ok('Tu cherches une rime en tenant une fourchette. Tout un pays a déjà tenu cette fourchette.', {hype: 8})], ['Tout effacer', 'C’est ta chambre, quand même', () => ok('« J’efface jamais rien. » Elle a tout mis dans un dossier « plus tard ». Il est déjà gros.', {stress: -3}) + RE(p, -3)]]},
@@ -99,7 +99,7 @@ EV.push(
 // ---------- Les textos quand tu es en carrière ----------
 const CSMS = [
   {k: 'tictac', x: 'je suis en bas depuis 19 h 58. on avait dit 20 h. je monte à 20 h', r: [['Monte maintenant', {rel: 2}, 'non. à 20 h'], ['Respect', {rel: 5, mood: 4}, '19 h 59']]},
-  {k: 'tictac', x: 'ton dernier son ralentit de 0,2 BPM au refrain. j’en ai pas dormi', r: [['C’est l’émotion', {rel: 3}, 'elle est mal réglée'], ['Corrige', {rel: 5, mood: 6}, 'c’est fait depuis 3 h 04']]},
+  {k: 'tictac', if: () => !!newest(), x: 'ton dernier son ralentit de 0,2 BPM au refrain. j’en ai pas dormi', r: [['C’est l’émotion', {rel: 3}, 'elle est mal réglée'], ['Corrige', {rel: 5, mood: 6}, 'c’est fait depuis 3 h 04']]},
   {k: 'flute', x: 'question : une flûte peut-elle être triste ET drill', r: [['Oui', {rel: 5, mood: 5}, 'je le savais'], ['Dors', {rel: 0}, 'elle ne dort pas. moi non plus']]},
   {k: 'flute', x: 'ta mère m’a demandé une berceuse. j’ai fait une berceuse. elle dort depuis hier', r: [['Elle va bien ?!', {rel: 1}, 'elle sourit'], ['Envoie-moi ça', {rel: 5}, 'assieds-toi d’abord']]},
   {k: 'dort', x: 'zzzzzzzzzzzz', r: [['Tu m’écris en dormant ?', {rel: 3, mood: 4}, 'non'], ['Bonne nuit', {rel: 4}, 'il est 15 h ?']]},
@@ -123,8 +123,9 @@ const CSMS = [
   {n: 'Numéro inconnu', x: 'Bonjour c’est pour le canapé', r: [['Quel canapé ?', {happy: 2}, 'Le canapé.'], ['Je fais du rap', {happy: 3}, 'Et vous livrez ?']]},
   {n: 'Un inconnu', x: 'yo on peut avoir un feat je rappe depuis ce matin', r: [['Continue jusqu’à ce soir', {happy: 4}, 'ok'], ['Envoie un son', {happy: 3}, '(fichier de quatre secondes. elles sont bonnes)']]},
   {n: 'La banque', if: () => S.cash < 200, x: 'Votre solde nous inquiète. Il s’inquiète aussi.', r: [['Je vais percer', {happy: 3}, 'C’est noté dans votre dossier. En rouge.'], ['Il fait ce qu’il peut', {happy: 4}, 'Nous lui transmettrons.']]},
-  {nem: 1, x: 'sympa ton dernier son. ma petite cousine aussi fait de la musique', r: [['Elle est douée ?', {happy: 3}, 'beaucoup plus que toi'], ['Vu', {happy: 1}, 'vu']]},
-  {nem: 1, x: 'on a la même veste. l’un de nous doit partir', r: [['Elle me va mieux', {happy: 4}, 'j’avoue. rends-la'], ['Laquelle ?', {happy: 2}, 'arrête de jouer']]}
+  {nem: 1, if: () => !!newest(), x: 'sympa ton dernier son. ma petite cousine aussi fait de la musique', r: [['Elle est douée ?', {happy: 3}, 'beaucoup plus que toi'], ['Vu', {happy: 1}, 'vu']]},
+  {nem: 1, x: 'on a la même veste. l’un de nous doit partir', r: [['Elle me va mieux', {happy: 4}, 'j’avoue. rends-la'], ['Laquelle ?', {happy: 2}, 'arrête de jouer']]},
+  {n: 'Maman', if: () => relTracks().length > 0, x: 'J’ai mis ton son au salon de coiffure. Deux dames ont hoché la tête. Une troisième avait le casque.', r: [['Et la troisième ?', {happy: 4}, 'Elle a hoché aussi. C’était le séchoir.'], ['Merci maman', {happy: 6}, 'La patronne le passe le jeudi. Le jeudi, c’est fermé.']]}
 ];
 function carSms() {
   if (S.sms.filter(m => m.a == null).length > 2) return; const C = CSMS.filter((m, i) => since('cs' + i) > 16 && (!m.k || palK(m.k)) && (!m.nem || S.nem && AP(S.nem.id)) && (!m.if || m.if())); if (!C.length) return;
