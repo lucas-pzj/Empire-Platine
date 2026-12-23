@@ -4,57 +4,16 @@ let UIDN = 0;
 const DF = 'font-family="Unbounded,Archivo,sans-serif" font-weight="900"';
 const AF = 'font-family="Archivo,sans-serif" font-weight="800"';
 
-// ---------- Icônes au trait ----------
-const ICO = {
-  mic: '<rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>',
-  disc: '<circle cx="12" cy="12" r="9.200"/><circle cx="12" cy="12" r="2.600"/><path d="M6.600 9.400A6 6 0 0 1 9.600 6.500M17.400 14.600a6 6 0 0 1-3 2.900"/>',
-  stage: '<path d="M3 3.500l5.500 2.700-2.900 3.300zM21 3.500l-5.500 2.700 2.900 3.300zM8.500 9L6 20M15.500 9L18 20M2.500 20.500h19"/><path d="M12 13.500v3.500M10.300 17h3.400"/>',
-  ear: '<path d="M7 9.200a5.200 5.200 0 0 1 10.400 0c0 4-3.900 4.700-3.900 8.100a3.100 3.100 0 0 1-5.700 1.700M9.800 9.400a2.500 2.500 0 0 1 5 0c0 1.900-2.400 2-2.400 4"/>',
-  mega: '<path d="M4 10v4.500h3.200L16 19V5.500L7.200 10zM19 9.500a4 4 0 0 1 0 5.500M7.500 14.500l1.300 5h2.700l-1-4"/>',
-  bolt: '<path d="M13.500 2.500L5 13.500h6L9.500 21.500 19 9.800h-6.200z"/>',
-  pen: '<path d="M4 20.500h16M6 16.500l.8-3.600L16 3.800l3 3-9.200 9z"/>',
-  home: '<path d="M3.500 11.500L12 4l8.500 7.500M6 9.800V20h12V9.800M10 20v-5.500h4V20"/>',
-  users: '<circle cx="9" cy="8" r="3.600"/><path d="M2.800 19.500c0-4 2.600-6 6.200-6s6.200 2 6.200 6M15.500 4.800a3.500 3.500 0 0 1 0 6.500M17.500 13.800c2.300.6 3.700 2.500 3.700 5.700"/>',
-  chart: '<path d="M4 20.500V13M9.300 20.500V9M14.700 20.500V11.500M20 20.500V4M2.500 20.500h19"/>',
-  brief: '<rect x="3" y="7.500" width="18" height="12.500" rx="2"/><path d="M8.500 7.500V5a1.500 1.500 0 0 1 1.500-1.500h4A1.500 1.500 0 0 1 15.500 5v2.500M3 12.800h18M12 11.500v2.700"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4.500 3-7 7.500-7s7.500 2.500 7.500 7"/>',
-  mail: '<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3.500 7l8.500 6.500L20.500 7"/>',
-  heart: '<path d="M12 20S3.500 14.700 3.500 9a4.600 4.600 0 0 1 8.500-2.500A4.600 4.600 0 0 1 20.500 9c0 5.700-8.500 11-8.500 11z"/>',
-  moon: '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>',
-  bag: '<path d="M5 8.500h14l1 12H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>',
-  crown: '<path d="M3.500 8l4.300 4L12 5l4.200 7 4.300-4-1.700 10.500H5.200z"/>',
-  lock: '<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
-  warn: '<path d="M12 3.500L21.500 20h-19zM12 10v4.500M12 17.200v.3"/>',
-  play: '<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>',
-  plus: '<path d="M12 4.500v15M4.500 12h15"/>', x: '<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>', check: '<path d="M4.500 12.500l5 5L19.500 7"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>',
-  trophy: '<path d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0zM7.500 5.500H4c0 3.500 1.500 5 4 5M16.500 5.500H20c0 3.500-1.500 5-4 5M12 14v3.500M8.500 20.500h7M9.500 17.500h5v3h-5z"/>',
-  jack: '<path d="M3 21l5.500-5.500M8 11.500l4.500 4.500 3-3-4.500-4.500zM13.300 10.800l4.200-4.200M17 4.500L19.500 7M18.200 5.800L21 3"/>',
-  shield: '<path d="M12 3l7.500 2.800v5.700c0 4.500-3 7.700-7.500 9.500-4.500-1.800-7.500-5-7.500-9.500V5.800zM8.800 11.800l2.400 2.400 4.200-4.400"/>',
-  fader: '<path d="M6 3.500v17M12 3.500v17M18 3.500v17"/><rect x="3.800" y="13" width="4.400" height="4" rx="1" fill="currentColor"/><rect x="9.800" y="6" width="4.400" height="4" rx="1" fill="currentColor"/><rect x="15.800" y="10" width="4.400" height="4" rx="1" fill="currentColor"/>',
-  phone: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/>',
-  star: '<path d="M12 3l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.500l-5.700 3.100 1.200-6.400L2.800 9.700l6.400-.8z"/>',
-  flame: '<path d="M12.500 2.500c.5 4-4.800 5.800-5.800 10.300-.9 4.200 2 7.700 5.500 7.700s6-3 5.500-7c-.3-2.300-1.700-3.700-2-5.500-1 .7-1.500 1.600-1.600 2.700C12.500 8.500 13.500 5.300 12.500 2.500z"/>',
-  cash: '<rect x="2.500" y="6" width="19" height="12" rx="1.500"/><circle cx="12" cy="12" r="2.800"/><path d="M5.500 9v.01M18.500 15v.01"/>',
-  save: '<path d="M4 4h13l3 3v13H4zM8 4v5h7V4M7.500 20v-7h9v7"/>', trash: '<path d="M4.500 7h15M9 7V4.500h6V7M6.500 7l1 13.500h9l1-13.500M10.500 10.500v6.500M13.500 10.500v6.500"/>',
-  gift: '<rect x="3.500" y="8" width="17" height="4.500"/><path d="M5 12.500V20.500h14v-8M12 8v12.500M12 8C8 8 7 3.500 9.500 3.500S12 8 12 8zM12 8c4 0 5-4.500 2.500-4.500S12 8 12 8z"/>',
-  note: '<path d="M9 18V5.500l10.500-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17" cy="16" r="2.500"/>',
-  mask: '<path d="M3 7.500c3.500-2 5.500-1 9 0 3.500-1 5.500-2 9 0 0 6-1.500 9.500-4.700 9.500-2.200 0-2.800-2-4.300-2s-2.100 2-4.300 2C4.500 17 3 13.500 3 7.500zM6.800 10.500c1.300-.6 2.300-.4 3 .7M17.200 10.500c-1.300-.6-2.300-.4-3 .7"/>',
-  radio: '<rect x="3" y="8.500" width="18" height="11.500" rx="2"/><path d="M7 8.500L17.500 3.500"/><circle cx="8.500" cy="14.200" r="2.600"/><path d="M14 12.500h4M14 16h4"/>',
-  skull: '<path d="M12 3a7.500 7.500 0 0 0-4.500 13.500V20h9v-3.500A7.500 7.500 0 0 0 12 3zM10 20v-2.500M14 20v-2.500"/><circle cx="9.300" cy="11" r="1.500" fill="currentColor"/><circle cx="14.700" cy="11" r="1.500" fill="currentColor"/>',
-  cal: '<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/>', eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>',
-  coffee: '<path d="M4 9h12.500v6.500a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16.500 10.500H19a2 2 0 0 1 0 4.500h-2.500M8 6V3.500M12 6V3.500"/>', gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',
-  bank: '<path d="M3 9.500L12 4l9 5.500zM5 9.500V18M9.700 9.500V18M14.300 9.500V18M19 9.500V18M3 20.500h18M4 18h16"/>', burger: '<path d="M4 10.500c0-4 3.500-6 8-6s8 2 8 6zM3.500 13.500h17M4 16.500h16v1a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>', chair: '<path d="M6 3l2 11h9M6.500 14.500L4.500 21M17 14l2 7M8 17.500h9.500"/>'
+// ---------- Icônes ----------
+const EMO = {mic: '🎤', disc: '💿', stage: '🎸', ear: '👂', mega: '📣', bolt: '⚔️', pen: '✍️', home: '🏠', users: '👥', chart: '📊', brief: '💼', user: '🙂', mail: '✉️', heart: '❤️', moon: '😴', bag: '🛍️', crown: '👑', lock: '🔒', warn: '⚠️', trophy: '🏆', jack: '🔌', shield: '🛡️', fader: '🎛️', phone: '📱', star: '⭐', flame: '🔥', cash: '💶', save: '💾', trash: '🗑️', gift: '🎁', note: '🎵', mask: '🎭', radio: '📻', skull: '💀', cal: '📅', eye: '👀', coffee: '☕', gear: '⚙️', bank: '🏦', burger: '🍔', chair: '🪑'};
+const ICO = {   // les petits signes restent au trait
+  play: '<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>', plus: '<path d="M12 4.500v15M4.500 12h15"/>', x: '<path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/>', check: '<path d="M4.500 12.500l5 5L19.500 7"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>'
 };
-const ic = (k, c) => `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ICO.disc}</svg>`;
+const ic = (k, c) => ICO[k] ? `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>` : `<i class="em ${c || ''}" aria-hidden="true">${EMO[k] || '💿'}</i>`;
 
-// ---------- Les métaux, partagés par tous les dessins (posés une fois dans la page) ----------
-const METALS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b9c8dc"/><stop offset=".47" stop-color="#7486a3"/><stop offset=".5" stop-color="#1a2340"/><stop offset=".56" stop-color="#4c5a78"/><stop offset=".74" stop-color="#d3dbe6"/><stop offset=".9" stop-color="#fff"/><stop offset="1" stop-color="#97a4b8"/></linearGradient>
-<linearGradient id="gchh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8895a9"/><stop offset=".2" stop-color="#fff"/><stop offset=".45" stop-color="#aab6c7"/><stop offset=".6" stop-color="#3c485f"/><stop offset=".78" stop-color="#e6ebf2"/><stop offset="1" stop-color="#7f8ba0"/></linearGradient>
-<linearGradient id="gpl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c4ccd8"/><stop offset=".5" stop-color="#8e99ab"/><stop offset=".65" stop-color="#eef1f5"/><stop offset="1" stop-color="#a4aebd"/></linearGradient>
-<linearGradient id="ggo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e2b13c"/><stop offset=".5" stop-color="#a87512"/><stop offset=".65" stop-color="#ffe28a"/><stop offset="1" stop-color="#c48d1e"/></linearGradient>
-<linearGradient id="gdi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#a8f0ff"/><stop offset=".42" stop-color="#d9b8ff"/><stop offset=".6" stop-color="#fff6c2"/><stop offset=".8" stop-color="#9fd8ff"/><stop offset="1" stop-color="#ffc4e4"/></linearGradient>
-</defs></svg>`;
+// ---------- Les métaux, partagés par tous les dessins : deux aplats, comme le reste du décor ----------
+const flat2 = (id, a, b, v) => `<linearGradient id="${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="1"><stop offset=".5" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/></linearGradient>`;
+const METALS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${flat2('gch', '#e3e8f0', '#c3ccd9', 1)}${flat2('gchh', '#dde3ec', '#c3ccd9')}${flat2('gpl', '#e6ebf2', '#cdd5e1')}${flat2('ggo', '#ffd35e', '#f0b62f')}${flat2('gdi', '#c9f2ff', '#a9e2f7')}</defs></svg>`;
 
 // ---------- Les gens ----------
 const SKN = [['#f6cfae', '#dfa582', '#ffe7d2', '#c9665c'], ['#ecb88f', '#cc8a61', '#fbd8b6', '#b9564c'], ['#d59b6c', '#ad7046', '#ecc096', '#9f473c'], ['#b0734a', '#875232', '#cf966a', '#843629'], ['#855135', '#5f3621', '#a8714e', '#6b2a21'], ['#5e3826', '#3f2317', '#7f5239', '#4e1f19']];
@@ -95,8 +54,8 @@ const HATS = {
 };
 // le devant de la veste, par type de fringue
 const SHLD = 'M6 142C6 121 25 113 46 106C50 112.500 70 112.500 74 106C95 113 114 121 114 142Z';
-function wear(k, c, sk) {
-  const sh = `<path d="M74 106C95 113 114 121 114 142H84C88 128 84 114 74 106Z" fill="rgba(0,0,0,.2)"/><path d="M20 122C27 116 36 112 44 109" stroke="rgba(255,255,255,.35)" stroke-width="2.200" fill="none" stroke-linecap="round"/>`;
+function wear(k, c, sk, nolow) {
+  const sh = '', low = `<path d="M6 138H114Q124 160 126 196H-6Q-4 160 6 138Z" fill="${{costard: c, chef: '#fbfbfd', armure: '#cdd5e1', debardeur: c}[k] || c}"/>`;
   const b = f => `<path d="${SHLD}" fill="${f}"/>`;
   const T = {
     tee: () => b(c) + `<path d="M44 107C48 117 72 117 76 107" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"/>`,
@@ -115,7 +74,7 @@ function wear(k, c, sk) {
     debardeur: () => b(sk[0]) + `<path d="M33 142C33 128 38 118 42 109L50 108C52 118 68 118 70 108L78 109C82 118 87 128 87 142Z" fill="${c}"/>`,
     armure: () => `<path d="${SHLD}" fill="url(#gpl)"/><path d="M46 106C50 112.500 70 112.500 74 106L82 112C72 124 48 124 38 112Z" fill="url(#gch)"/><path d="M60 122V142M30 142C32 130 38 122 46 118M90 142C88 130 82 122 74 118" stroke="#5a6680" stroke-width="1.600" fill="none"/>`
   };
-  return (T[k] || T.tee)() + sh;
+  return (nolow ? '' : low) + (T[k] || T.tee)() + sh;
 }
 const CHN = {
   non: '', fine: '<path d="M46 107C49 125 71 125 74 107" stroke="url(#gchh)" stroke-width="1.800" fill="none"/>',
@@ -130,50 +89,46 @@ const GLS = {
   chrome: '<path d="M36.500 56C44 50.500 76 50.500 83.500 56C84.500 66 78 70.500 69.500 70C64 69.500 62.500 65 60 65S56 69.500 50.500 70C42 70.500 35.500 66 36.500 56Z" fill="url(#gch)" stroke="#2b3654" stroke-width=".8"/><path d="M41 57C49 54 60 53.500 66 54" stroke="#fff" stroke-width="1.600" fill="none" opacity=".9" stroke-linecap="round"/>',
   coeur: '<path d="M50 70C44 65 41 61 42.500 57.500C44 54 49 54.500 50 58C51 54.500 56 54 57.500 57.500C59 61 56 65 50 70ZM70 70C64 65 61 61 62.500 57.500C64 54 69 54.500 70 58C71 54.500 76 54 77.500 57.500C79 61 76 65 70 70Z" fill="#ff2a5e"/><path d="M57.500 58h5" stroke="#ff2a5e" stroke-width="1.800"/><path d="M45 58l3 4M65 58l3 4" stroke="#fff" stroke-width="1.400" opacity=".6"/>'
 };
+// la même tête que dans Fast-Food et Clandestin : ovale à plat, yeux ronds, petite bouche. (60, 62) = le milieu du visage
+const BGS = ['#ffd58a', '#a9d8ff', '#ffc2b5', '#c9e8b4', '#d9c8ff', '#ffe08a', '#b6ece0', '#ffcfe3'];
+const pbg = p => BGS[hsh(String(p.id || p.b || 'x')) % BGS.length];
 function bust(p, o) {
-  o = o || {}; const L = p.lk || {}, sk = SKN[L.sk || 0], id = 'f' + (++UIDN), H1 = HRC[L.hc] || HRC.noir, md = o.mood != null ? o.mood : p.mood == null ? 62 : p.mood, f = p.g === 'f', old = (p.age || 25) > 52;
-  const hair = L.mk === 'robot' ? ['', ''] : (HAIR[L.hr] || HAIR.ras)(H1[0], H1[1]), hat = L.hat && HATS[L.hat] ? HATS[L.hat](L.hatc || '#1b1f45') : '', cov = ['cap', 'capb', 'bonnet', 'bob', 'toque', 'capuche'].includes(L.hat);
+  o = o || {}; const L = p.lk || {}, sk = SKN[L.sk || 0], H1 = HRC[L.hc] || HRC.noir, hc = H1[0], md = o.mood != null ? o.mood : p.mood == null ? 62 : p.mood, f = p.g === 'f', old = (p.age || 25) > 46, bot = L.mk === 'robot';
+  const hair = bot ? ['', ''] : (HAIR[L.hr] || HAIR.ras)(hc, hc), hat = L.hat && HATS[L.hat] ? HATS[L.hat](L.hatc || '#1b1f45') : '', cov = ['cap', 'capb', 'bonnet', 'bob', 'toque', 'capuche'].includes(L.hat);
   let s = (cov && ['afro', 'chignon', 'macarons', 'crete'].includes(L.hr)) ? '' : hair[0];
-  // cou, fringues
-  s += `<path d="M50 80H70V104C70 112 50 112 50 104Z" fill="${L.mk === 'robot' ? 'url(#gchh)' : sk[1]}"/>` + wear(L.top || 'tee', L.tc || '#2a3bd8', sk) + (CHN[L.ch] || '');
-  if (L.mk === 'robot') {   // l'artiste virtuelle : un visage de métal
-    s += `<path d="M33 50C28 16 92 16 87 50L90 96C80 104 76 96 74 88H46C44 96 40 104 30 96Z" fill="#151a44"/><path d="${FAC[3]}" fill="url(#gpl)"/><path d="M61 32C80 34 82 48 80.500 60C79 82 70 98 60 98C68 84 72 50 61 32Z" fill="#3d4964" opacity=".45"/><path d="M39 52C40 34 80 34 81 52C74 40 46 40 39 52Z" fill="url(#gch)"/><rect x="43" y="56" width="34" height="9" rx="4.500" fill="#0b0f2e"/><rect class="scan" x="${md > 50 ? 47 : 45}" y="58.500" width="26" height="4" rx="2" fill="#7fe9ff"/><path d="M60 68V74" stroke="#5a6680" stroke-width="1.600"/><path d="${md > 55 ? 'M52 82C57 86 63 86 68 82' : 'M52 84H68'}" stroke="#2b3654" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M42 72l6 3M78 72l-6 3" stroke="#7fe9ff" stroke-width="1.300"/><circle cx="60" cy="42" r="2.600" fill="#ff2a36"/>`;
-    return s;
+  s += `<g transform="translate(18 1.9) scale(.7 .85)">${wear(L.top || 'tee', L.tc || '#2a3bd8', sk, o.fig)}</g><rect x="51" y="78" width="18" height="19" rx="7" fill="${bot ? '#c3ccd9' : sk[0]}"/><path d="M51 90q9 6 18 0v3.500q-9 6-18 0z" fill="rgba(0,0,0,.12)"/><g transform="translate(18 1.9) scale(.7 .85)">${CHN[L.ch] || ''}</g>`;
+  if (bot) {   // l'artiste virtuelle : un visage de métal
+    return s + `<path d="M33 50C28 16 92 16 87 50L90 96C80 104 76 96 74 88H46C44 96 40 104 30 96Z" fill="#2b3170"/><ellipse cx="60" cy="62" rx="23.500" ry="28" fill="#dfe5ee"/><path d="M38 55C38 32 82 32 82 55C74 42 46 42 38 55Z" fill="#c3ccd9"/><rect x="42" y="56" width="36" height="11" rx="5.500" fill="#2b3170"/><rect class="scan" x="${md > 50 ? 47 : 45}" y="59.500" width="26" height="4" rx="2" fill="#7fe9ff"/><path d="${md > 55 ? 'M52 78C57 82.500 63 82.500 68 78' : 'M52 80H68'}" stroke="#2b3170" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="44" r="3" fill="#ff2a36"/>`;
   }
-  // tête : base, plan d'ombre à droite, lumière à gauche
-  const F = FAC[L.fa || 0];
-  s += `<ellipse cx="37.500" cy="64" rx="4.500" ry="7" fill="${sk[0]}"/><ellipse cx="82.500" cy="64" rx="4.500" ry="7" fill="${sk[1]}"/>`;
-  if (L.er) s += L.er === 2 ? `<circle cx="37" cy="75" r="4.500" fill="none" stroke="url(#gch)" stroke-width="2"/><circle cx="83" cy="75" r="4.500" fill="none" stroke="url(#gch)" stroke-width="2"/>` : `<circle cx="37" cy="70.500" r="2.300" fill="#fff" stroke="#7f8ba0" stroke-width=".7"/><circle cx="83" cy="70.500" r="2.300" fill="#e9eef6" stroke="#7f8ba0" stroke-width=".7"/>`;
-  s += `<clipPath id="${id}"><path d="${F}"/></clipPath><path d="${F}" fill="${sk[0]}"/><g clip-path="url(#${id})"><path d="M66 26C80 40 76 62 72 74C69 84 64 92 56 100H92V26Z" fill="${sk[1]}" opacity=".62"/><path d="M36 40C48 50 72 50 84 40V26H36Z" fill="${sk[1]}" opacity=".5"/><ellipse cx="46.500" cy="70" rx="6" ry="4" fill="${sk[2]}" opacity=".42"/><path d="M41 48C42 42 46 39.500 51 39" stroke="${sk[2]}" stroke-width="2.600" fill="none" stroke-linecap="round" opacity=".5"/><path d="M42 84C50 97 70 97 78 84V104H42Z" fill="${sk[1]}" opacity=".35"/></g>`;
-  if (L.frk) s += `<g fill="${sk[1]}">${[[45, 70], [48, 72.500], [51, 70.500], [69, 70.500], [72, 72.500], [75, 70]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r=".9"/>`).join('')}</g>`;
-  // barbe sous la bouche
-  const HB = HRC[{rose: 'brun', bleu: 'noir', vert: 'noir', violet: 'noir', rouge: 'noir'}[L.hc] || (L.hc === 'platine' && L.sk > 2 ? 'noir' : L.hc)] || H1;   // on se teint les cheveux, rarement la barbe
-  const B = {b3: `<path d="M38.500 64C39 88 49 96 60 96S81 88 81.500 64C80 74 76 77 71 76.500C66 73.500 54 73.500 49 76.500C44 77 40 74 38.500 64Z" fill="${HB[0]}" opacity=".26"/>`, barbe: `<path d="M37.500 62C37 91 48 100 60 100S83 91 82.500 62C80.500 73 76 76.500 71 76C66 73 54 73 49 76C44 76.500 39.500 73 37.500 62Z" fill="${HB[0]}"/><path d="M43 80C45 90 52 95 58 96" stroke="${HB[1]}" stroke-width="2" fill="none" opacity=".4" stroke-linecap="round"/>`, bouc: `<path d="M51 86C52 98 68 98 69 86C65 89 55 89 51 86Z" fill="${HB[0]}"/><path d="M49 79C54 74 59 75.500 60 76.500C61 75.500 66 74 71 79C66 78.500 62 78.500 60 78.500S54 78.500 49 79Z" fill="${HB[0]}"/>`, mous: `<path d="M47.500 80C52 72.500 59 75 60 76.500C61 75 68 72.500 72.500 80C67 81 62.500 79.500 60 79C57.500 79.500 53 81 47.500 80Z" fill="${HB[0]}"/>`};
-  s += B[L.br] || '';
-  // nez
-  s += `<path d="M61.500 60C62 66 65.500 69 64.500 72.500C63.500 75 58.500 75.200 56.500 73.500" stroke="${sk[1]}" stroke-width="2.200" fill="none" stroke-linecap="round"/>`;
-  // sourcils et yeux selon l'humeur
-  const br = md < 32 ? ['M44.500 52.500L55.500 56', 'M75.500 52.500L64.500 56'] : md > 74 ? ['M44.500 53C48 49.500 52.500 49.500 55.500 52', 'M64.500 52C67.500 49.500 72 49.500 75.500 53'] : ['M44.500 53.500C48 51.500 52 51.500 55.500 53.500', 'M64.500 53.500C68 51.500 72 51.500 75.500 53.500'];
-  s += `<path d="${br[0]}${br[1]}" stroke="${old && L.hc !== 'noir' ? HRC.gris[0] : H1[0]}" stroke-width="${f ? 2 : 2.900}" stroke-linecap="round" fill="none"/>`;
-  const tired = (p.fat || 0) > 78, ey = 61;
-  const eye = (x, d) => tired ? `<path d="M${x - 5} ${ey}C${x - 2} ${ey + 2.500} ${x + 2} ${ey + 2.500} ${x + 5} ${ey}" stroke="#1a1420" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x - 4} ${ey + 5}h7" stroke="${sk[1]}" stroke-width="1.600" stroke-linecap="round"/>` : md > 82 ? `<path d="M${x - 5} ${ey + 1.500}C${x - 2} ${ey - 3} ${x + 2} ${ey - 3} ${x + 5} ${ey + 1.500}" stroke="#1a1420" stroke-width="2.300" fill="none" stroke-linecap="round"/>` : `<g class="eye"><path d="M${x - 5.500} ${ey}C${x - 2.500} ${ey - 4.600} ${x + 2.500} ${ey - 4.600} ${x + 5.500} ${ey}C${x + 2.500} ${ey + 3.400} ${x - 2.500} ${ey + 3.400} ${x - 5.500} ${ey}Z" fill="#fff"/><circle cx="${x + d}" cy="${ey - 0.400}" r="2.700" fill="#1c1622"/><circle cx="${x + d - 0.900}" cy="${ey - 1.300}" r=".9" fill="#fff"/></g><path d="M${x - 5.800} ${ey}C${x - 2.500} ${ey - 5} ${x + 2.500} ${ey - 5} ${x + 5.800} ${ey}" stroke="#1a1420" stroke-width="${f ? 2 : 1.500}" fill="none" stroke-linecap="round"/>${f ? `<path d="M${x < 60 ? x - 5.500 : x + 5.500} ${ey - 0.500}l${x < 60 ? -2.600 : 2.600} -2.200" stroke="#1a1420" stroke-width="1.600" stroke-linecap="round"/>` : ''}`;
-  s += eye(50, 0.6) + eye(70, 0.6);
-  if (old) s += `<path d="M42 66l3 1.500M78 66l-3 1.500M46 75c-1.500 2-2 4-1.500 6M74 75c1.500 2 2 4 1.500 6M51 46c6-1.500 12-1.500 18 0" stroke="${sk[1]}" stroke-width="1.200" fill="none" stroke-linecap="round"/>`;
-  if (L.tat === 'etoile') s += `<path d="M73 68l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200-1.600-1.500 2.200-.3z" fill="#1d2550"/>`; else if (L.tat === 'barre') s += `<path d="M45 68v5M47.500 68v5" stroke="#1d2550" stroke-width="1.200"/>`;
-  // bouche
-  const lip = f ? (L.lip || sk[3]) : sk[3], g = L.gri ? 'url(#gch)' : '#fff';
-  s += o.sing ? `<ellipse cx="60" cy="83" rx="6" ry="6.500" fill="#3a0f16"/><path d="M55 80h10v2.500H55z" fill="${g}"/><ellipse cx="60" cy="87" rx="3.600" ry="2" fill="#c4505a"/>` : md >= 74 ? `<path d="M49.500 79C54.500 90.500 65.500 90.500 70.500 79C64.500 81 55.500 81 49.500 79Z" fill="#3a0f16"/><path d="M51 80C56 81.500 64 81.500 69 80L67 84.500C62 86 58 86 53 84.500Z" fill="${g}"/>` : md >= 50 ? `<path d="M51.500 81C56 85.500 64 85.500 69.500 79.500" stroke="${lip}" stroke-width="${f ? 3.400 : 2.600}" fill="none" stroke-linecap="round"/>` : md >= 32 ? `<path d="M52 82.500H68" stroke="${lip}" stroke-width="${f ? 3.400 : 2.600}" stroke-linecap="round"/>` : `<path d="M51.500 86C56 80.500 64 80.500 68.500 86" stroke="${lip}" stroke-width="${f ? 3.400 : 2.600}" fill="none" stroke-linecap="round"/>`;
-  // cheveux devant, lunettes, chapeau
-  if (!cov) s += hair[1]; else if (L.hat !== 'capuche' && !['chauve', 'ras'].includes(L.hr)) s += `<path d="M37.500 50V62L41 58 42 48ZM82.500 50V62L79 58 78 48Z" fill="${H1[0]}"/>`;
+  s += `<circle cx="37" cy="64" r="4.800" fill="${sk[0]}"/><circle cx="83" cy="64" r="4.800" fill="${sk[0]}"/><ellipse cx="60" cy="62" rx="23.500" ry="28" fill="${sk[0]}"/>`;
+  if (L.er) s += [36, 84].slice(0, L.er === 2 || f ? 2 : 1).map(x => L.er === 2 ? `<circle cx="${x}" cy="74" r="4.500" fill="none" stroke="#f4c531" stroke-width="2.200"/>` : `<circle cx="${x}" cy="71" r="2.600" fill="#f4c531" stroke="#a87b0c" stroke-width=".8"/>`).join('');
+  // on se teint les cheveux, rarement la barbe
+  const hb = (HRC[{rose: 'brun', bleu: 'noir', vert: 'noir', violet: 'noir', rouge: 'noir'}[L.hc] || (L.hc === 'platine' && L.sk > 2 ? 'noir' : L.hc)] || H1)[0];
+  s += {b3: `<path d="M36.600 63c0 34 46.800 34 46.800 0-2 12-9 8-13.500 8H50c-4.500 0-11.500 4-13.400-8z" fill="${hb}" opacity=".26"/>`, barbe: `<path d="M36.600 62c0 36 46.800 36 46.800 0-2 12-9 11-13.500 11H50c-4.500 0-11.500 1-13.400-11z" fill="${hb}"/>`, bouc: `<path d="M51.500 82q8.500 4.400 17 0l-2.300 6.500q-6.200 4.500-12.400 0z" fill="${hb}"/>`}[L.br] || '';
+  // sourcils, yeux, bouche : l'humeur se lit là
+  const br = md < 30 ? 'M44.500 52l11 4M75.500 52l-11 4' : md > 74 ? 'M44.500 52.500q5.500-3.500 11 0M64.500 52.500q5.500-3.500 11 0' : 'M44.500 53.500h11M64.500 53.500h11', ey = 62;
+  s += `<path d="${br}" stroke="${L.hc === 'gris' || L.hc === 'blanc' ? '#7b7672' : L.hc === 'platine' ? '#b9a878' : hc}" stroke-width="2.900" stroke-linecap="round" fill="none"/>`;
+  s += (p.fat || 0) > 78 ? `<path d="M45.700 ${ey}h9M65.300 ${ey}h9" stroke="#2a1a14" stroke-width="3.500" stroke-linecap="round"/>` : `<g class="eye"><circle cx="50.300" cy="${ey}" r="3.500" fill="#2a1a14"/><circle cx="69.700" cy="${ey}" r="3.500" fill="#2a1a14"/></g>`;
+  if (old) s += '<path d="M41.500 68.500l4.200 1.500M78.500 68.500l-4.200 1.500" stroke="rgba(60,30,20,.35)" stroke-width="1.800" stroke-linecap="round"/>';
+  if (L.frk) s += `<g fill="#b5683c" opacity=".7">${[[44.600, 69], [48.500, 70.800], [51.900, 68.800], [68.100, 68.800], [71.500, 70.800], [75.400, 69]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="1.200"/>`).join('')}</g>`;
+  if (L.tat === 'etoile') s += '<path d="M74 66l1.200 2.400 2.600.4-1.900 1.800.5 2.600-2.400-1.200-2.400 1.200.5-2.600-1.900-1.800 2.600-.4z" fill="#1d2550"/>'; else if (L.tat === 'barre') s += '<path d="M44 68v6M47 68v6" stroke="#1d2550" stroke-width="1.600"/>';
+  if (L.br === 'mous') s += `<path d="M47.500 72q6-5.500 12.500-2.200 6.500-3.300 12.500 2.200-6.500 2-12.500 0-6 2-12.500 0z" fill="${hb}"/>`;
+  const dy = L.br === 'mous' ? 2.500 : 0, g = L.gri ? '#cfd8e4' : '#fff', lip = L.br === 'barbe' ? '#e9a08f' : '#7a2e22';
+  s += `<g transform="translate(0 ${dy})">${o.sing ? '<ellipse cx="60" cy="77" rx="6" ry="7" fill="#7a2e22"/>' : md >= 72 ? `<path d="M49 73.500q11 12 22 0z" fill="${g}" stroke="#7a2e22" stroke-width="2.200" stroke-linejoin="round"/>` : md >= 50 ? `<path d="M51 75q9 6.200 18 0" stroke="${lip}" stroke-width="3.300" fill="none" stroke-linecap="round"/>` : md >= 32 ? `<path d="M52 77h16" stroke="${lip}" stroke-width="3.300" stroke-linecap="round"/>` : `<path d="M51 79.500q9-7.500 18 0" stroke="${lip}" stroke-width="3.300" fill="none" stroke-linecap="round"/>`}</g>`;
+  if (md >= 80) s += '<circle cx="43.500" cy="71" r="4" fill="#ff7a6b" opacity=".35"/><circle cx="76.500" cy="71" r="4" fill="#ff7a6b" opacity=".35"/>';
+  if (!cov) s += hair[1]; else if (L.hat !== 'capuche' && !['chauve', 'ras'].includes(L.hr)) s += `<path d="M36.500 48V62L40.500 58 41 48ZM83.500 48V62L79.500 58 79 48Z" fill="${hc}"/>`;
   s += GLS[L.gl] || ''; s += hat;
-  if (L.mk === 'rideau') s += `<path d="M34 45C46 38 74 38 86 45" stroke="url(#gch)" stroke-width="5" fill="none" stroke-linecap="round"/><g class="bead">${[...Array(13)].map((_, i) => { const x = 36 + i * 4, y0 = 44.500 - Math.sin(i / 12 * Math.PI) * 4.200, n = 9 + (i % 3); return [...Array(n)].map((_, j) => `<ellipse cx="${x}" cy="${(y0 + 4 + j * 5.200).toFixed(1)}" rx="1.850" ry="2.500" fill="url(#gchh)"/>`).join(''); }).join('')}</g>`;
+  if (L.mk === 'rideau') s += `<path d="M34 45C46 38 74 38 86 45" stroke="#c3ccd9" stroke-width="5" fill="none" stroke-linecap="round"/><g class="bead">${[...Array(11)].map((_, i) => { const x = 35 + i * 5, y0 = 44.500 - Math.sin(i / 10 * Math.PI) * 4.200, n = 8 + (i % 3); return [...Array(n)].map((_, j) => `<ellipse cx="${x}" cy="${(y0 + 4 + j * 5.400).toFixed(1)}" rx="2" ry="2.500" fill="${(i + j) % 2 ? '#eef2f7' : '#c3ccd9'}"/>`).join(''); }).join('')}</g>`;
   return s;
 }
 // vignette carrée (tête) et grand portrait
-function face(p, sz, o) { o = o || {}; const bg = o.bg || (p.lk && p.lk.bg) || '#2a3bd8'; if (p.duo) return `<svg class="face" width="${sz}" height="${sz}" viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" fill="${bg}"/><g transform="translate(-14 4) scale(.78)">${bust(p, o)}</g><g transform="translate(16 4) scale(.78)">${bust(Object.assign({}, p, {lk: Object.assign({}, p.lk, p.lk2 || {})}), Object.assign({}, o, {mood: (o.mood != null ? o.mood : p.mood == null ? 60 : p.mood) - 24}))}</g></svg>`; return `<svg class="face" width="${sz}" height="${sz}" viewBox="18 9 84 84" aria-hidden="true"><rect x="18" y="9" width="84" height="84" fill="${bg}"/>${bust(p, o)}</svg>`; }
+function face(p, sz, o) {
+  o = o || {}; const bg = o.bg || pbg(p), two = q => Object.assign({}, q, {lk: Object.assign({}, q.lk, q.lk2 || {})}), m = (o.mood != null ? o.mood : p.mood == null ? 60 : p.mood) - 24;
+  return `<svg class="face" width="${sz}" height="${sz}" viewBox="8 12 104 104" aria-hidden="true"><rect x="8" y="12" width="104" height="104" rx="30" fill="${bg}"/>${p.duo ? `<clipPath id="fd${++UIDN}"><rect x="8" y="12" width="104" height="104" rx="30"/></clipPath><g clip-path="url(#fd${UIDN})"><g transform="translate(39 26) scale(.74)">${bust(two(p), Object.assign({}, o, {mood: m}))}</g><g transform="translate(-6 26) scale(.74)">${bust(p, o)}</g></g>` : bust(p, o)}</svg>`;
+}
 function portrait(p, o) {
-  o = o || {}; const bg = o.bg || (p.lk && p.lk.bg) || '#2a3bd8', d = p.duo;
-  return `<svg class="ptr" viewBox="0 0 ${d ? 190 : 150} 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-300" y="-200" width="800" height="340" fill="${bg}"/><g fill="#fff" opacity=".13"><path d="M-222 -200H-199L-10 140H-90Z"/><path d="M-58 -200H-51L100 140H-20Z"/><path d="M30 -200H60L230 140H170Z"/><path d="M141 -200H173L400 140H330Z"/></g><g transform="translate(${d ? 0 : 15} 0)">${d ? `<g transform="translate(70 0)">${bust(Object.assign({}, p, {lk: Object.assign({}, p.lk, p.lk2 || {})}), {mood: (p.mood || 60) - 24})}</g>` : ''}${bust(p, o)}</g></svg>`;
+  o = o || {}; const bg = o.bg || pbg(p), d = p.duo, k = 1.1, y = -1;
+  return `<svg class="ptr" viewBox="0 0 ${d ? 190 : 150} 134" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-300" y="-200" width="800" height="400" fill="${bg}"/><circle cx="${d ? 95 : 75}" cy="72" r="62" fill="#fff" opacity=".3"/>${d ? `<g transform="translate(66 ${y}) scale(${k})">${bust(Object.assign({}, p, {lk: Object.assign({}, p.lk, p.lk2 || {})}), {mood: (p.mood || 60) - 24})}</g>` : ''}<g transform="translate(${d ? -8 : 9} ${y}) scale(${k})">${bust(p, o)}</g></svg>`;
 }
 // têtes au choix pour le joueur
 const LOOKS = [
