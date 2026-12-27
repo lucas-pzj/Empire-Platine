@@ -102,7 +102,7 @@ function nextMonth() {
   const merch = S.hq >= 2 ? sum(S.art, p => p.fans * 0.011) : 0; if (merch > 40) earn(merch, 'merch');
   if (S.flags.bouti) earn(700 + S.fame * 30, 'merch'); dealsMonth(R);
   // charges
-  const L1 = 140 + S.hq * 90; spend(L1, 'vie'); if (rent()) spend(rent(), 'loyer'); if (staffPay()) spend(staffPay(), 'equipe'); if (fixes()) spend(fixes(), 'equipe');
+  const L1 = (window.MEGA ? 0 : 140) + S.hq * 90; spend(L1, 'vie'); if (rent()) spend(rent(), 'loyer'); if (staffPay()) spend(staffPay(), 'equipe'); if (fixes()) spend(fixes(), 'equipe');
   if (S.debt) { const d = S.debt, it = d.a * d.r / 12, pp = Math.min(d.a + it, d.pay); spend(pp, 'pret'); d.a = Math.max(0, d.a + it - pp); if (d.a < 1) { S.debt = null; note('Prêt remboursé jusqu’au dernier centime.'); } }
   selfMonth(R); peopleMonth(R); trendMonth(R);
   // toi
